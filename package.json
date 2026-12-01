@@ -1,6 +1,6 @@
 {
   "name": "taro-mobile-devtools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lightweight on-device Console, Network, and Storage panels for Taro React H5 and WeChat Mini Programs.",
   "license": "MIT",
   "repository": {

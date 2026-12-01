@@ -106,7 +106,7 @@ function DevtoolsSheet ({ close }: { close: () => void }) {
   return (
     <>
       <View className='mobile-devtools-mask' onClick={close} />
-      <View className='mobile-devtools-sheet'>
+      <View className={'mobile-devtools-sheet' + (Taro.getEnv() === Taro.ENV_TYPE.WEB ? ' mobile-devtools-h5' : '')}>
         <View className='mobile-devtools-header'>
           {selection ? (
             <Button className='mobile-devtools-action' onClick={() => setSelection(null)}>返回</Button>

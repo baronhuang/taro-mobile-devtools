@@ -144,7 +144,7 @@ export function DevtoolsLauncher ({ onOpen }: { onOpen: () => void }) {
   }
 
   return (
-    <View className='mobile-devtools-anchor' catchMove
+    <View className={'mobile-devtools-anchor' + (Taro.getEnv() === Taro.ENV_TYPE.WEB ? ' mobile-devtools-h5' : '')} catchMove
       style={{ left: position.x + 'px', top: position.y + 'px', width: WIDTH + 'px', height: HEIGHT + 'px' }}
       onTouchStart={start} onTouchMove={move} onTouchEnd={end}
       onTouchCancel={() => {
