@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { copyBrowserText } from './browser'
 import { DevtoolsLauncher } from './launcher'
 import { clearRecords, getRecords, logLevels, subscribe, type LogLevel, type NetworkRecord } from './records'
-import { isDevtoolsActive } from './runtime'
+import { isDevtoolsActive, subscribeDevtools } from './runtime'
 import { listStorage, readStorage, type StorageEntry } from './storage'
 
 const tabs = ['Console', 'Network', 'Storage'] as const
@@ -191,8 +191,9 @@ function DevtoolsSheet ({ close }: { close: () => void }) {
 }
 
 export function DevtoolsPanel () {
+  const active = useSyncExternalStore(subscribeDevtools, isDevtoolsActive, isDevtoolsActive)
   const [open, setOpen] = useState(false)
-  if (!isDevtoolsActive()) return null
+  if (!active) return null
   return open ? <DevtoolsSheet close={() => setOpen(false)} /> : (
     <DevtoolsLauncher onOpen={() => setOpen(true)} />
   )

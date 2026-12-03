@@ -28,6 +28,8 @@ export { DevtoolsPanel, startDevtools } from 'taro-mobile-devtools'
 
 在应用入口首次发出请求前调用 `startDevtools()`，把 `<DevtoolsPanel />` 放在需要调试的页面或公共页面布局内。H5 根据手机浏览器 UA 显示，小程序根据微信版本标识在开发预览环境中显示。
 
+需要由应用自己的调试开关启用时，调用 `startDevtools({ force: true })`。此选项允许桌面 H5 和微信体验版、正式版启动调试工具。已挂载的面板会随启动状态更新，采集持续到本次页面或小程序运行结束。
+
 ### 将调试工具从发布包中排除
 
 由开发预览构建显式设置 `TARO_APP_DEVTOOLS=1`。Taro 配置按环境将 `@devtools` 指向实际入口或空实现，让灰度、正式构建默认排除调试代码和样式。
